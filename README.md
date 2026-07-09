@@ -1,173 +1,550 @@
-# User Authentication & Role-Based Access Control System
+# 🔐 User Admin Authentication System
 
-A secure, scalable backend authentication and authorization system built with Node.js, Express.js, MongoDB, and JWT. The system implements a 3-tier Role-Based Access Control (SuperAdmin → Admin → User) with production-level security practices including refresh token rotation, audit logging, and middleware-based route protection.
+A full-stack authentication and authorization system built with **Node.js, Express.js, MongoDB, React, and Vite**. The project implements secure user authentication using **JWT (Access & Refresh Tokens)** and **Role-Based Access Control (RBAC)** with **Super Admin**, **Admin**, and **User** roles.
 
----
-
-## Overview
-
-This project is a complete backend authentication system designed with scalability and security in mind. It provides:
-
-- Secure user authentication (register/login)
-- Role-Based Access Control (RBAC)
-- JWT-based authentication with access and refresh tokens
-- Secure middleware-based route protection
-- Audit logging with IP tracking
-- Production-ready backend architecture
+Designed using industry best practices, this project provides secure authentication, authorization, user management, activity logging, and a modern React frontend.
 
 ---
 
-## System Architecture
+## 📌 Table of Contents
 
-Client Request → Express Server → Authentication Middleware → Role Authorization Middleware → Protected Routes → MongoDB Database
-
----
-
-## Role Hierarchy
-
-Each role has controlled access to specific API endpoints. Access is enforced using middleware validation.
-
----
-
-## Features
-
-### Authentication System
-- User registration and login system
-- JWT access token and refresh token implementation
-- Secure session handling
-- Token-based stateless authentication
-
-### Security Features
-- Password hashing using bcrypt
-- Refresh token rotation mechanism
-- IP address logging for security tracking
-- Verification token support for account validation
-
-### Role-Based Access Control
-- 3-tier hierarchical role system
-- Middleware-based authorization
-- Route-level access control
-- Secure endpoint protection
-
-### Audit Logging System
-- Tracks user login and actions
-- Stores IP addresses
-- Records timestamps of activities
-- Maintains security history logs
-
-### API Design
-- RESTful API architecture
-- Modular route structure
-- 5 secured route groups
-- Scalable backend design
+- Features
+- Technologies Used
+- Project Structure
+- System Architecture
+- Authentication Flow
+- User Roles
+- Installation
+- Environment Variables
+- Running the Project
+- API Endpoints
+- Security Features
+- Frontend Pages
+- Folder Structure
+- Future Improvements
+- Contributing
+- License
+- Author
 
 ---
 
-## Tech Stack
+# ✨ Features
 
-- Node.js (Runtime Environment)
-- Express.js (Backend Framework)
-- MongoDB (Database)
-- Mongoose (ODM)
-- JSON Web Token (Authentication)
-- bcrypt (Password Hashing)
+## Backend
+
+- User Registration
+- Secure Login
+- Logout
+- JWT Authentication
+- Access Token
+- Refresh Token
+- Refresh Token Rotation
+- Email Verification
+- Protected Routes
+- Role-Based Authorization
+- Password Hashing using bcrypt
+- Activity Logging
+- Error Handling
+- Middleware-based Authentication
+- Environment Variables
+- RESTful API Architecture
 
 ---
 
-## Database Design
+## Frontend
 
-### Users Collection
+- Modern React UI
+- Vite Build System
+- User Login
+- User Registration
+- Dashboard
+- Protected Routes
+- Role-Based Navigation
+- JWT Authentication
+- Responsive Design
+- API Integration
 
-```json
+---
+
+# 👥 User Roles
+
+## 👑 Super Admin
+
+- Full system access
+- Create Admins
+- Delete Admins
+- Manage Users
+- View All Users
+- Manage Roles
+
+---
+
+## 🛡️ Admin
+
+- Manage Users
+- View Users
+- Delete Users
+- Update User Information
+
+---
+
+## 👤 User
+
+- Register
+- Login
+- View Profile
+- Update Profile
+- Logout
+
+---
+
+# 🛠 Technologies Used
+
+## Backend
+
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT
+- bcrypt
+- Cookie Parser
+- Helmet
+- Express Rate Limit
+- dotenv
+- Nodemailer
+
+---
+
+## Frontend
+
+- React
+- Vite
+- React Router
+- Axios
+- CSS
+
+---
+
+# 📁 Project Structure
+
+```
+User_Admin_Authentication/
+│
+├── config/
+│
+├── controllers/
+│
+├── middleware/
+│
+├── helper/
+│
+├── models/
+│
+├── routes/
+│
+├── utils/
+│
+├── my-app/                 # React Frontend
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── vite.config.js
+│
+├── server.js
+├── package.json
+├── .env
+└── README.md
+```
+
+---
+
+# 🏗 System Architecture
+
+```
+                React Frontend
+                      │
+                      │ HTTP Requests
+                      ▼
+              Express REST API
+                      │
+        ┌─────────────┴─────────────┐
+        │                           │
+ Authentication               Authorization
+        │                           │
+        ▼                           ▼
+      JWT                    Role Middleware
+        │                           │
+        └─────────────┬─────────────┘
+                      │
+                  MongoDB
+```
+
+---
+
+# 🔐 Authentication Flow
+
+```
+User Registers
+       │
+       ▼
+Email Verification
+       │
+       ▼
+User Login
+       │
+       ▼
+Access Token + Refresh Token
+       │
+       ▼
+Protected API Routes
+       │
+       ▼
+Role Verification
+       │
+       ▼
+Authorized Response
+```
+
+---
+
+# ⚙ Installation
+
+## 1 Clone Repository
+
+```bash
+git clone https://github.com/yourusername/User_Admin_Authentication.git
+
+cd User_Admin_Authentication
+```
+
+---
+
+## 2 Install Backend Dependencies
+
+```bash
+npm install
+```
+
+---
+
+## 3 Install Frontend Dependencies
+
+```bash
+cd my-app
+
+npm install
+```
+
+---
+
+# 🔑 Environment Variables
+
+Create a `.env` file in the project root.
+
+Example:
+
+```env
+PORT=5000
+
+MONGO_URI=your_mongodb_connection_string
+
+JWT_SECRET=your_jwt_secret
+
+JWT_REFRESH_SECRET=your_refresh_secret
+
+EMAIL_USER=your_email
+
+EMAIL_PASS=your_email_password
+
+CLIENT_URL=http://localhost:5173
+```
+
+---
+
+# ▶ Running the Backend
+
+Development
+
+```bash
+npm run dev
+```
+
+Production
+
+```bash
+npm start
+```
+
+Backend runs on
+
+```
+http://localhost:5000
+```
+
+---
+
+# ▶ Running the Frontend
+
+Move into frontend folder
+
+```bash
+cd my-app
+```
+
+Run development server
+
+```bash
+npm run dev
+```
+
+Frontend runs on
+
+```
+http://localhost:5173
+```
+
+---
+
+# 📡 API Endpoints
+
+## Authentication
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| POST | /api/auth/register | Register User |
+| POST | /api/auth/login | Login |
+| POST | /api/auth/logout | Logout |
+| POST | /api/auth/refresh-token | Generate New Access Token |
+| GET | /api/auth/verify/:token | Verify Email |
+
+---
+
+## User
+
+| Method | Endpoint |
+|---------|----------|
+| GET | /api/user/profile |
+| PUT | /api/user/profile |
+
+---
+
+## Admin
+
+| Method | Endpoint |
+|---------|----------|
+| GET | /api/admin/users |
+| PUT | /api/admin/user/:id |
+| DELETE | /api/admin/user/:id |
+
+---
+
+## Super Admin
+
+| Method | Endpoint |
+|---------|----------|
+| POST | /api/superadmin/create-admin |
+| GET | /api/superadmin/admins |
+| DELETE | /api/superadmin/admin/:id |
+
+---
+
+# 🔒 Security Features
+
+- JWT Authentication
+- Refresh Token Rotation
+- Password Hashing using bcrypt
+- Secure Cookies
+- Role-Based Authorization
+- Helmet Security
+- API Rate Limiting
+- Environment Variables
+- MongoDB Validation
+- Error Handling Middleware
+- Protected Routes
+- Activity Logging
+
+---
+
+# 📊 Database Models
+
+## User
+
+```javascript
 {
-  "_id": "ObjectId",
-  "username": "string",
-  "email": "string",
-  "password": "hashed string (bcrypt)",
-  "role": "admin | user | superadmin",
-  "refreshToken": "JWT refresh token",
-  "isVerified": "boolean",
-  "verificationToken": "string",
-  "__v": 0
+    username,
+    email,
+    password,
+    role,
+    isVerified,
+    refreshToken,
+    createdAt
 }
 ```
-### Activity Logs Collection
-```json
+
+---
+
+## Activity Log
+
+```javascript
 {
-  "_id": "ObjectId",
-  "userId": "ObjectId (reference to User)",
-  "action": "string (e.g., User Logged In)",
-  "ipAddress": "string",
-  "userAgent": "string",
-  "timestamp": "ISODate",
-  "__v": 0
+    userId,
+    action,
+    ipAddress,
+    userAgent,
+    timestamp
 }
 ```
-## Middleware Flow
-
-Request → Authentication Middleware → Role Authorization Middleware → Route Handler → Response
-
-- Authentication Middleware: Verifies JWT token  
-- Authorization Middleware: Checks user role permissions  
-- Route Handler: Executes protected business logic  
 
 ---
 
-## Project Structure
+# 💻 Frontend Pages
 
-```text
-/controllers
-/middlewares
-/models
-/routes
-/config
-/utils
-/server.js
+- Home
+- Login
+- Register
+- Dashboard
+- User Profile
+- Admin Dashboard
+- Super Admin Dashboard
+- Unauthorized Page
+- Not Found (404)
+
+---
+
+# 📂 Backend Folder Structure
+
 ```
-## Security Highlights
-
-- JWT-based authentication (Access and Refresh Tokens)  
-- bcrypt password hashing for secure storage  
-- Refresh token rotation for session security  
-- IP tracking for audit logs  
-- Role-based route protection  
-- Middleware-first architecture  
-
----
-
-## API Security Flow
-
-- User logs in and receives JWT tokens  
-- Access token is used for API requests  
-- Middleware verifies token validity  
-- Role middleware checks permissions  
-- Request is allowed or denied based on role  
+config/
+controllers/
+middleware/
+models/
+routes/
+helper/
+utils/
+```
 
 ---
 
-## Project Timeline
+# 📷 Screenshots
 
-- System Design and ERD Planning  
-- Database Schema Design  
-- Backend API Development  
-- Authentication and JWT Implementation  
-- Role-Based Access Control Integration  
-- Testing and Debugging  
-- Completed in 6 Weeks  
+You can add screenshots here.
+
+```
+screenshots/
+
+login.png
+
+register.png
+
+dashboard.png
+
+admin-dashboard.png
+```
+
+Example:
+
+```markdown
+## Login
+
+![Login](screenshots/login.png)
+
+## Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+```
 
 ---
 
-## Project Outcome
+# 🚀 Future Improvements
 
-- Production-style backend authentication system  
-- Secure and scalable RBAC architecture  
-- Clean modular code structure  
-- Industry-level security implementation  
-- Fully functional REST API backend  
+- Two Factor Authentication (2FA)
+- Google Authentication
+- GitHub OAuth
+- Password Reset
+- Redis Session Store
+- Docker Support
+- Unit Testing
+- Integration Testing
+- CI/CD Pipeline
+- Email Notifications
+- User Analytics
+- Profile Picture Upload
 
 ---
 
-## Author
+# 📦 Tech Stack Summary
 
-Sarib Shahid  
-Backend Developer | Node.js | Express.js | MongoDB | JWT Systems
+### Frontend
+
+- React
+- Vite
+- Axios
+- React Router
+
+### Backend
+
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT
+- bcrypt
+- Helmet
+- Cookie Parser
+- dotenv
+
+---
+
+# 🤝 Contributing
+
+Contributions are welcome.
+
+1. Fork the repository
+
+2. Create a new branch
+
+```bash
+git checkout -b feature-name
+```
+
+3. Commit changes
+
+```bash
+git commit -m "Added new feature"
+```
+
+4. Push branch
+
+```bash
+git push origin feature-name
+```
+
+5. Open a Pull Request
+
+---
+
+# 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+# 👨‍💻 Author
+
+**Sarib Shahid**
+
+Computer Science Student
+
+Backend Developer | Full Stack Developer | Machine Learning Enthusiast
+
+### Connect with me
+
+- GitHub: https://github.com/SaribShahid
+- LinkedIn: *linkedin.com/in/sarib-shahid-6abb05323*
+
+---
+
+# ⭐ Support
+
+If you found this project helpful, please consider giving it a **⭐ Star** on GitHub. It helps others discover the project and supports future development.
