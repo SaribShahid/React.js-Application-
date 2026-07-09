@@ -1,4 +1,4 @@
-# 🔐 User Admin Authentication System
+# User Admin Authentication System
 
 A full-stack authentication and authorization system built with **Node.js, Express.js, MongoDB, React, and Vite**. The project implements secure user authentication using **JWT (Access & Refresh Tokens)** and **Role-Based Access Control (RBAC)** with **Super Admin**, **Admin**, and **User** roles.
 
@@ -6,7 +6,7 @@ Designed using industry best practices, this project provides secure authenticat
 
 ---
 
-## 📌 Table of Contents
+## Table of Contents
 
 - Features
 - Technologies Used
@@ -28,7 +28,7 @@ Designed using industry best practices, this project provides secure authenticat
 
 ---
 
-# ✨ Features
+# Features
 
 ## Backend
 
@@ -49,11 +49,9 @@ Designed using industry best practices, this project provides secure authenticat
 - Environment Variables
 - RESTful API Architecture
 
----
-
 ## Frontend
 
-- Modern React UI
+- Modern React Interface
 - Vite Build System
 - User Login
 - User Registration
@@ -66,9 +64,9 @@ Designed using industry best practices, this project provides secure authenticat
 
 ---
 
-# 👥 User Roles
+# User Roles
 
-## 👑 Super Admin
+## Super Admin
 
 - Full system access
 - Create Admins
@@ -77,18 +75,14 @@ Designed using industry best practices, this project provides secure authenticat
 - View All Users
 - Manage Roles
 
----
-
-## 🛡️ Admin
+## Admin
 
 - Manage Users
 - View Users
 - Delete Users
 - Update User Information
 
----
-
-## 👤 User
+## User
 
 - Register
 - Login
@@ -98,7 +92,7 @@ Designed using industry best practices, this project provides secure authenticat
 
 ---
 
-# 🛠 Technologies Used
+# Technologies Used
 
 ## Backend
 
@@ -114,8 +108,6 @@ Designed using industry best practices, this project provides secure authenticat
 - dotenv
 - Nodemailer
 
----
-
 ## Frontend
 
 - React
@@ -126,26 +118,19 @@ Designed using industry best practices, this project provides secure authenticat
 
 ---
 
-# 📁 Project Structure
+# Project Structure
 
-```
+```text
 User_Admin_Authentication/
 │
 ├── config/
-│
 ├── controllers/
-│
 ├── middleware/
-│
 ├── helper/
-│
 ├── models/
-│
 ├── routes/
-│
 ├── utils/
-│
-├── my-app/                 # React Frontend
+├── my-app/
 │   ├── src/
 │   ├── public/
 │   ├── package.json
@@ -159,9 +144,9 @@ User_Admin_Authentication/
 
 ---
 
-# 🏗 System Architecture
+# System Architecture
 
-```
+```text
                 React Frontend
                       │
                       │ HTTP Requests
@@ -182,9 +167,9 @@ User_Admin_Authentication/
 
 ---
 
-# 🔐 Authentication Flow
+# Authentication Flow
 
-```
+```text
 User Registers
        │
        ▼
@@ -208,27 +193,23 @@ Authorized Response
 
 ---
 
-# ⚙ Installation
+# Installation
 
-## 1 Clone Repository
+## Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/User_Admin_Authentication.git
+git clone https://github.com/SaribShahid/User_Admin_Authentication.git
 
 cd User_Admin_Authentication
 ```
 
----
-
-## 2 Install Backend Dependencies
+## Install Backend Dependencies
 
 ```bash
 npm install
 ```
 
----
-
-## 3 Install Frontend Dependencies
+## Install Frontend Dependencies
 
 ```bash
 cd my-app
@@ -238,11 +219,9 @@ npm install
 
 ---
 
-# 🔑 Environment Variables
+# Environment Variables
 
 Create a `.env` file in the project root.
-
-Example:
 
 ```env
 PORT=5000
@@ -262,7 +241,9 @@ CLIENT_URL=http://localhost:5173
 
 ---
 
-# ▶ Running the Backend
+# Running the Project
+
+## Start Backend
 
 Development
 
@@ -276,29 +257,21 @@ Production
 npm start
 ```
 
-Backend runs on
+Backend URL
 
 ```
 http://localhost:5000
 ```
 
----
-
-# ▶ Running the Frontend
-
-Move into frontend folder
+## Start Frontend
 
 ```bash
 cd my-app
-```
 
-Run development server
-
-```bash
 npm run dev
 ```
 
-Frontend runs on
+Frontend URL
 
 ```
 http://localhost:5173
@@ -306,7 +279,7 @@ http://localhost:5173
 
 ---
 
-# 📡 API Endpoints
+# API Endpoints
 
 ## Authentication
 
@@ -318,16 +291,12 @@ http://localhost:5173
 | POST | /api/auth/refresh-token | Generate New Access Token |
 | GET | /api/auth/verify/:token | Verify Email |
 
----
-
 ## User
 
 | Method | Endpoint |
 |---------|----------|
 | GET | /api/user/profile |
 | PUT | /api/user/profile |
-
----
 
 ## Admin
 
@@ -336,8 +305,6 @@ http://localhost:5173
 | GET | /api/admin/users |
 | PUT | /api/admin/user/:id |
 | DELETE | /api/admin/user/:id |
-
----
 
 ## Super Admin
 
@@ -349,7 +316,7 @@ http://localhost:5173
 
 ---
 
-# 🔒 Security Features
+# Security Features
 
 - JWT Authentication
 - Refresh Token Rotation
@@ -366,7 +333,7 @@ http://localhost:5173
 
 ---
 
-# 📊 Database Models
+# Database Models
 
 ## User
 
@@ -382,8 +349,6 @@ http://localhost:5173
 }
 ```
 
----
-
 ## Activity Log
 
 ```javascript
@@ -398,7 +363,7 @@ http://localhost:5173
 
 ---
 
-# 💻 Frontend Pages
+# Frontend Pages
 
 - Home
 - Login
@@ -412,9 +377,9 @@ http://localhost:5173
 
 ---
 
-# 📂 Backend Folder Structure
+# Backend Folder Structure
 
-```
+```text
 config/
 controllers/
 middleware/
@@ -426,37 +391,7 @@ utils/
 
 ---
 
-# 📷 Screenshots
-
-You can add screenshots here.
-
-```
-screenshots/
-
-login.png
-
-register.png
-
-dashboard.png
-
-admin-dashboard.png
-```
-
-Example:
-
-```markdown
-## Login
-
-![Login](screenshots/login.png)
-
-## Dashboard
-
-![Dashboard](screenshots/dashboard.png)
-```
-
----
-
-# 🚀 Future Improvements
+# Future Improvements
 
 - Two Factor Authentication (2FA)
 - Google Authentication
@@ -473,16 +408,16 @@ Example:
 
 ---
 
-# 📦 Tech Stack Summary
+# Tech Stack Summary
 
-### Frontend
+## Frontend
 
 - React
 - Vite
 - Axios
 - React Router
 
-### Backend
+## Backend
 
 - Node.js
 - Express.js
@@ -496,41 +431,40 @@ Example:
 
 ---
 
-# 🤝 Contributing
+# Contributing
 
 Contributions are welcome.
 
-1. Fork the repository
-
-2. Create a new branch
+1. Fork the repository.
+2. Create a new branch.
 
 ```bash
 git checkout -b feature-name
 ```
 
-3. Commit changes
+3. Commit your changes.
 
 ```bash
 git commit -m "Added new feature"
 ```
 
-4. Push branch
+4. Push your branch.
 
 ```bash
 git push origin feature-name
 ```
 
-5. Open a Pull Request
+5. Open a Pull Request.
 
 ---
 
-# 📄 License
+# License
 
 This project is licensed under the MIT License.
 
 ---
 
-# 👨‍💻 Author
+# Author
 
 **Sarib Shahid**
 
@@ -538,13 +472,13 @@ Computer Science Student
 
 Backend Developer | Full Stack Developer | Machine Learning Enthusiast
 
-### Connect with me
+## Connect
 
 - GitHub: https://github.com/SaribShahid
-- LinkedIn: *linkedin.com/in/sarib-shahid-6abb05323*
+- LinkedIn: www.linkedin.com/in/sarib-shahid-6abb05323.
 
 ---
 
-# ⭐ Support
+# Support
 
-If you found this project helpful, please consider giving it a **⭐ Star** on GitHub. It helps others discover the project and supports future development.
+If you found this project useful, consider giving it a star on GitHub.
